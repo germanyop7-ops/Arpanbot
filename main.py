@@ -183,15 +183,18 @@ def main():
     # Catch-all for Dot commands
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_message))
 
-    # Set Bot Name and Notify Owner
+        # Set Bot Name and Notify Owner
     async def startup():
         try:
             await app.bot.set_my_name(name=BOT_DISPLAY_NAME)
-            await app.bot.send_message(chat_id=OWNER_IDS[0], text="✅ <b>ARPAN PERSONAL BOT is Online!</b>\n\nSend /help or .help to see menu.", parse_mode="HTML")
+            await app.bot.send_message(chat_id=OWNER_IDS[0], text="✅ Bot is Online!")
         except: pass
-    
-    asyncio.get_event_loop().create_task(startup())
-    
+
+    import asyncio
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    loop.create_task(startup())
+
     logger.info("✅ Bot is polling...")
     app.run_polling(drop_pending_updates=True)
 
